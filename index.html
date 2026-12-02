@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buffett Grades</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buffett Grades">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #ffffff; --panel: #f5f5f7; --line: #e5e5ea; --fg: #1d1d1f; --muted: #6e6e73;
+  --ok: #1e8e3e; --warn: #b26a00; --bad: #d70015; --accent: #0071e3; --bar: #0071e3; --sheet: #ffffff;
+  --shadow: 0 10px 40px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --panel: #1c1c1e; --line: #2c2c2e; --fg: #f5f5f7; --muted: #98989d;
+    --ok: #30d158; --warn: #ff9f0a; --bad: #ff453a; --accent: #0a84ff; --bar: #0a84ff; --sheet: #1c1c1e; --shadow: 0 10px 40px rgba(0,0,0,.6); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px calc(40px + env(safe-area-inset-bottom)); }
+h1 { font: 600 34px/1.1 -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; letter-spacing: -.02em; margin: 0 0 6px; }
+.lede { color: var(--muted); margin: 0 0 4px; font-size: 17px; }
+.lede b { color: var(--fg); font-weight: 600; }
+.asof { color: var(--muted); font-size: 12px; margin: 0 0 22px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+.tile { background: var(--panel); border-radius: 14px; padding: 14px 16px; }
+.tile .l { font-size: 12px; color: var(--muted); }
+.tile .n { font: 600 30px/1.2 -apple-system, "SF Pro Display", sans-serif; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--muted); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 0; background: var(--panel); color: var(--fg); cursor: pointer; }
+.chip.on { background: var(--fg); color: var(--bg); }
+.tw { overflow-x: auto; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: right; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; user-select: none; }
+th.on { color: var(--fg); }
+th:first-child, td:first-child { text-align: left; }
+td { text-align: right; padding: 11px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: var(--panel); }
+tbody tr.sel td { background: var(--panel); }
+.tk { font-weight: 600; }
+.nm { display: block; font-size: 12px; color: var(--muted); }
+.gr { display: inline-block; min-width: 28px; text-align: center; font-weight: 700; }
+.gA { color: var(--ok); } .gB { color: var(--fg); } .gC { color: var(--muted); } .gD { color: var(--warn); } .gF { color: var(--bad); } .gIn { color: var(--accent); } .gOut { color: var(--muted); }
+.vUndervalued { color: var(--ok); } .vFair { color: var(--fg); } .vExpensive { color: var(--warn); } .vNA { color: var(--muted); }
+.hide-sm { }
+/* Detail panel / sheet */
+.panel { background: var(--panel); border-radius: 18px; padding: 18px 18px 22px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.handle, .close { display: none; }
+.dh { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.dn { font: 600 22px/1.2 -apple-system, "SF Pro Display", sans-serif; }
+.ds { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.dg { font: 700 46px/1 -apple-system, "SF Pro Display", sans-serif; text-align: right; }
+.dsc { white-space: nowrap; font-size: 12px; color: var(--muted); text-align: right; }
+.seg { display: flex; background: var(--line); border-radius: 9px; padding: 2px; margin: 16px 0 14px; }
+.seg button { flex: 1; font: inherit; font-size: 13px; font-weight: 500; border: 0; background: transparent; color: var(--fg); padding: 6px; border-radius: 7px; cursor: pointer; }
+.seg button.on { background: var(--sheet); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.card { background: var(--sheet); border-radius: 12px; padding: 4px 14px; }
+.pr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.pr:last-child { border-bottom: 0; }
+.pr .pn { font-weight: 600; font-size: 14px; }
+.pr .pl { font: 700 20px/1 -apple-system, sans-serif; grid-row: span 2; align-self: center; min-width: 34px; text-align: center; }
+.pr .pw { font-size: 13px; color: var(--muted); }
+.sec { margin-top: 16px; }
+.sec h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+.val { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.val div { background: var(--sheet); border-radius: 12px; padding: 10px 12px; }
+.val span { display: block; font-size: 11px; color: var(--muted); }
+.val b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vnote { font-size: 13px; margin-top: 8px; }
+.note { font-size: 14px; line-height: 1.5; background: var(--sheet); border-radius: 12px; padding: 12px 14px; margin: 0; }
+.flag { font-size: 12px; color: var(--warn); margin-top: 8px; }
+.ftable { width: 100%; font-size: 13px; }
+.ftable th, .ftable td { padding: 7px 6px; cursor: default; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--sheet); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 8px; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+.metric { display: flex; gap: 6px; margin-bottom: 8px; }
+.metric button { font: inherit; font-size: 12px; border: 0; background: var(--sheet); color: var(--fg); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.metric button.on { background: var(--fg); color: var(--bg); }
+.foot { margin-top: 28px; }
+details { background: var(--panel); border-radius: 14px; padding: 14px 18px; font-size: 13px; color: var(--muted); }
+summary { cursor: pointer; color: var(--fg); font-size: 15px; font-weight: 500; }
+details li { margin-bottom: 5px; }
+.disc { font-size: 12px; color: var(--muted); margin-top: 14px; }
+.scrim { display: none; }
+@media (max-width: 820px) {
+  .wrap { padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 28px; }
+  .tiles { gap: 8px; } .tile { padding: 12px; } .tile .n { font-size: 24px; }
+  .layout { grid-template-columns: 1fr; }
+  .hide-sm { display: none; }
+  td, th { padding-left: 4px; padding-right: 4px; }
+  td:first-child { white-space: normal; }
+  table { table-layout: fixed; } th:nth-child(1) { width: 52%; } th:nth-child(2) { width: 18%; } th:nth-child(5) { width: 30%; }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 88vh; border-radius: 18px 18px 0 0;
+    background: var(--bg); box-shadow: var(--shadow); padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+    transform: translateY(105%); transition: transform .32s cubic-bezier(.2,.8,.2,1); z-index: 20; }
+  .panel.open { transform: translateY(0); }
+  .handle { display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 10px; }
+  .close { display: block; position: absolute; top: 12px; right: 14px; border: 0; background: var(--panel); color: var(--muted); width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  .dh { padding-right: 36px; }
+  .card, .val div, .note { background: var(--panel); }
+  .seg button.on { background: var(--bg); }
+  .metric button { background: var(--panel); }
+  .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 10; }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  body.locked { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .panel, .scrim { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Buffett Grades</h1>
+  <p class="lede" id="lede">Loading…</p>
+  <p class="asof" id="asof"></p>
+
+  <div class="tiles">
+    <div class="tile"><div class="l">A grades</div><div class="n" id="tA">—</div><div class="s">Score 85+</div></div>
+    <div class="tile"><div class="l">Below value</div><div class="n" id="tU">—</div><div class="s">25%+ margin of safety</div></div>
+    <div class="tile"><div class="l">Your circle avg</div><div class="n" id="tC">—</div><div class="s" id="tCo">Outside: —</div></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="layout">
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th data-k="ticker">Company</th>
+          <th data-k="score" class="on">Grade</th>
+          <th data-k="price" class="hide-sm">Price</th>
+          <th data-k="iv_base" class="hide-sm">Value est.</th>
+          <th data-k="mos">Safety</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="handle"></div>
+      <button class="close" id="close" aria-label="Close">✕</button>
+      <div id="detail"></div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <details>
+      <summary>How the grades work</summary>
+      <ul>
+        <li><b>Overall grade (0–100):</b> 70 points from the numbers plus 30 from judgment. A is 85+, B 72+, C 60+, D 45+, F below.</li>
+        <li><b>Moat:</b> return on invested capital (how much profit each dollar in the business earns; Buffett looks for 15–20%+) blended with a 1–5 competitive-advantage rating.</li>
+        <li><b>Consistency:</b> profitable years, earnings-per-share growth, and how high and steady operating margins are.</li>
+        <li><b>Financial strength:</b> years of free cash flow needed to pay off all debt. Under 2 is excellent.</li>
+        <li><b>Management:</b> 1–5 ratings for management and capital allocation, plus whether the share count is shrinking (buybacks) or growing (dilution).</li>
+        <li><b>Price:</b> margin of safety against a conservative value estimate: a 10-year discounted cash flow on owner earnings (blend of 3-year average free cash flow and net income), growth capped at 12%, 9% discount rate, 2.5% long-run growth. The low case halves growth at 10%.</li>
+        <li><b>Circle of competence:</b> betting (your strongest), sports, consumer tech, creative tools and gaming/collectibles. It's a label, not part of the score.</li>
+        <li><b>Judgment ratings</b> are Claude's opinion from filings and news, refreshed weekly. Everything else is data.</li>
+        <li><b>Data:</b> about 5 years of annual figures from stockanalysis.com. Prices can lag a few days; each company shows its price date. Foreign reporters (Spotify, Nintendo) are converted to USD at approximate rates. Updated every Sunday evening.</li>
+      </ul>
+    </details>
+    <p class="disc">Educational analysis, not financial advice.</p>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<script>
+const S = { rows: [], hist: [], group: '', sort: 'score', dir: -1, sel: null, tab: 'card', metric: 'revenue_m' };
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const money = (v) => v == null ? '—' : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (v) => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%';
+const big = (m) => { if (m == null) return '—'; const a = Math.abs(m), s = m < 0 ? '−' : ''; return a >= 1000 ? s + '$' + (a / 1000).toFixed(a >= 10000 ? 0 : 1) + 'B' : s + '$' + Math.round(a) + 'M'; };
+const vCls = (v) => ['Undervalued', 'Fair', 'Expensive'].includes(v) ? 'v' + v : 'vNA';
+const vTxt = (v) => v && v.startsWith('N/A') ? 'No earnings' : v;
+const narrow = () => matchMedia('(max-width: 820px)').matches;
+
+Promise.all([fetch('data/grades.json').then((r) => r.json()), fetch('data/history.json').then((r) => r.json())])
+  .then(([g, h]) => { S.rows = g.rows; S.hist = h.rows; S.asOf = g.as_of; init(); })
+  .catch(() => { $('lede').textContent = 'The grades couldn’t load. Try refreshing.'; });
+
+function init() {
+  const R = S.rows, top = R.slice().sort((a, b) => b.score - a.score)[0];
+  const a = R.filter((r) => r.grade === 'A').length, u = R.filter((r) => r.verdict === 'Undervalued').length;
+  const avg = (xs) => xs.length ? Math.round(xs.reduce((s, r) => s + r.score, 0) / xs.length) : '—';
+  const lede = $('lede'); lede.replaceChildren(el('b', null, top.name), ' leads the watchlist. ', el('b', null, String(a)), ` of ${R.length} companies earn an A, and `, el('b', null, String(u)), ' trade below a conservative value estimate.');
+  $('asof').textContent = 'Updated ' + (S.asOf || '') + ' · Tap a company for its report card';
+  $('tA').textContent = a; $('tU').textContent = u;
+  $('tC').textContent = avg(R.filter((r) => r.circle === 'In circle'));
+  $('tCo').textContent = 'Outside: ' + avg(R.filter((r) => r.circle !== 'In circle'));
+  const groups = ['All', ...[...new Set(R.map((r) => r.group))]];
+  const chips = $('chips');
+  groups.forEach((g, i) => { const b = el('button', 'chip' + (i ? '' : ' on'), g); b.onclick = () => { S.group = i ? g : ''; chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === b)); drawRows(); }; chips.append(b); });
+  document.querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => {
+    const k = th.dataset.k; if (S.sort === k) S.dir *= -1; else { S.sort = k; S.dir = k === 'ticker' ? 1 : -1; }
+    document.querySelectorAll('th').forEach((x) => x.classList.toggle('on', x === th)); drawRows();
+  });
+  S.sel = top.ticker;
+  const hash = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  if (R.some((r) => r.ticker === hash)) S.sel = hash;
+  drawRows(); drawDetail();
+  if (hash && narrow() && R.some((r) => r.ticker === hash)) openSheet();
+  $('close').onclick = closeSheet; $('scrim').onclick = closeSheet;
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  let y0 = null; const p = $('panel');
+  p.addEventListener('touchstart', (e) => { y0 = p.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  p.addEventListener('touchend', (e) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 80) closeSheet(); y0 = null; });
+  addEventListener('resize', () => { if (S.tab === 'fin') drawDetail(); });
+}
+
+function drawRows() {
+  const tb = $('rows'); tb.replaceChildren();
+  const rows = S.rows.filter((r) => !S.group || r.group === S.group).sort((a, b) => {
+    const x = a[S.sort], y = b[S.sort]; if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * S.dir;
+  });
+  for (const r of rows) {
+    const tr = el('tr', r.ticker === S.sel ? 'sel' : '');
+    const c0 = el('td'); c0.append(el('span', 'tk', r.ticker), el('span', 'nm', r.name + (r.circle === 'In circle' ? ' · In circle' : '')));
+    const c1 = el('td'); c1.append(el('span', 'gr g' + r.grade, r.grade), el('span', 'nm', String(r.score)));
+    tr.append(c0, c1, el('td', 'hide-sm', money(r.price)), el('td', 'hide-sm', money(r.iv_base)), (() => { const c = el('td', vCls(r.verdict), pct(r.mos)); c.append(el('span', 'nm', vTxt(r.verdict))); return c; })());
+    tr.onclick = () => { S.sel = r.ticker; history.replaceState(null, '', '#' + r.ticker); tb.querySelectorAll('tr').forEach((x) => x.classList.toggle('sel', x === tr)); drawDetail(); if (narrow()) openSheet(); };
+    tb.append(tr);
+  }
+}
+
+function openSheet() { $('panel').classList.add('open'); $('scrim').classList.add('open'); document.body.classList.add('locked'); $('panel').scrollTop = 0; }
+function closeSheet() { $('panel').classList.remove('open'); $('scrim').classList.remove('open'); document.body.classList.remove('locked'); }
+
+function drawDetail() {
+  const r = S.rows.find((x) => x.ticker === S.sel); const d = $('detail'); d.replaceChildren(); if (!r) return;
+  const head = el('div', 'dh'); const L = el('div'); const R = el('div');
+  L.append(el('div', 'dn', r.name), el('div', 'ds', `${r.ticker} · ${r.group} · ${money(r.price)} on ${r.price_date}`));
+  R.append(el('div', 'dg g' + r.grade, r.grade), el('div', 'dsc', r.score + ' / 100'));
+  head.append(L, R); d.append(head);
+  const seg = el('div', 'seg');
+  [['card', 'Report card'], ['fin', 'Financials']].forEach(([k, t]) => { const b = el('button', S.tab === k ? 'on' : '', t); b.onclick = () => { S.tab = k; drawDetail(); }; seg.append(b); });
+  d.append(seg);
+  if (S.tab === 'card') drawCard(d, r); else drawFin(d, r);
+}
+
+function drawCard(d, r) {
+  const card = el('div', 'card');
+  for (const [name, g, why] of JSON.parse(r.principles)) {
+    const row = el('div', 'pr'); row.append(el('div', 'pn', name), el('div', 'pl g' + g, g), el('div', 'pw', why)); card.append(row);
+  }
+  d.append(card);
+  const vs = el('div', 'sec'); vs.append(el('h3', null, 'Price vs. value'));
+  const vg = el('div', 'val');
+  [['Low case', money(r.iv_low)], ['Base case', money(r.iv_base)], ['Safety', pct(r.mos)]].forEach(([l, v]) => { const c = el('div'); c.append(el('span', null, l), el('b', null, v)); vg.append(c); });
+  vs.append(vg, el('div', 'vnote ' + vCls(r.verdict), vTxt(r.verdict) === 'No earnings' ? 'No positive owner earnings yet, so no value estimate.' : `${vTxt(r.verdict)} at ${money(r.price)}.` + (r.pe ? ` P/E ${r.pe}.` : '')));
+  d.append(vs);
+  const js = el('div', 'sec'); js.append(el('h3', null, 'Claude’s take'), el('p', 'note', r.note));
+  if (r.flags) js.append(el('div', 'flag', 'Note: ' + r.flags));
+  d.append(js);
+}
+
+function drawFin(d, r) {
+  const rows = S.hist.filter((h) => h.ticker === r.ticker);
+  const metrics = [['revenue_m', 'Revenue'], ['net_income_m', 'Profit'], ['fcf_m', 'Free cash flow']];
+  const m = el('div', 'metric');
+  metrics.forEach(([k, t]) => { const b = el('button', S.metric === k ? 'on' : '', t); b.onclick = () => { S.metric = k; drawDetail(); }; m.append(b); });
+  d.append(m);
+  const box = el('div', 'chart'); d.append(box);
+  const W = Math.max(260, d.clientWidth || 320), H = 170, ml = 48, mr = 6, mt = 10, mb = 22;
+  const vals = rows.map((x) => x[S.metric] ?? 0);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals) || 1;
+  const y = (v) => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+  const bw = (W - ml - mr) / Math.max(rows.length, 1);
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${metrics.find((x) => x[0] === S.metric)[1]} by year for ${r.name}`);
+  const add = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  [hi, (hi + lo) / 2, lo].forEach((t) => { add('line', { x1: ml, x2: W - mr, y1: y(t), y2: y(t), stroke: 'var(--line)' }); add('text', { x: ml - 6, y: y(t) + 4, 'text-anchor': 'end' }, big(t)); });
+  const tip = el('div', 'tip'); tip.hidden = true;
+  rows.forEach((x, i) => {
+    const v = x[S.metric]; const bx = ml + i * bw + bw * .18, w = bw * .64;
+    if (v != null) {
+      const rect = add('rect', { x: bx, width: w, y: y(Math.max(0, v)), height: Math.max(1, Math.abs(y(v) - y(0))), rx: 3, fill: v < 0 ? 'var(--bad)' : 'var(--bar)' });
+      const show = (ev) => { tip.hidden = false; tip.textContent = `${x.year}: ${big(v)}`; const b = box.getBoundingClientRect(); const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - b.left; tip.style.left = Math.min(Math.max(0, px - 40), b.width - 110) + 'px'; tip.style.top = '-6px'; };
+      rect.addEventListener('pointerenter', show); rect.addEventListener('pointermove', show); rect.addEventListener('pointerleave', () => tip.hidden = true);
+    }
+    add('text', { x: ml + i * bw + bw / 2, y: H - 6, 'text-anchor': 'middle' }, String(x.year).replace('FY', "'").replace("'20", "'"));
+  });
+  box.append(svg, tip);
+  const sec = el('div', 'sec'); sec.append(el('h3', null, 'By year (USD)'));
+  const t = el('table', 'ftable'); const th = el('tr');
+  ['Year', 'Revenue', 'Profit', 'Free cash', 'Margin'].forEach((h) => th.append(el('th', null, h)));
+  const thead = el('thead'); thead.append(th); t.append(thead);
+  const tb = el('tbody');
+  rows.slice().reverse().forEach((x) => { const tr = el('tr'); tr.style.cursor = 'default'; tr.append(el('td', null, x.year), el('td', null, big(x.revenue_m)), el('td', x.net_income_m < 0 ? 'gF' : '', big(x.net_income_m)), el('td', x.fcf_m < 0 ? 'gF' : '', big(x.fcf_m)), el('td', null, x.op_margin == null ? '—' : x.op_margin.toFixed(0) + '%')); tb.append(tr); });
+  t.append(tb); sec.append(t);
+  const facts = el('div', 'val'); facts.style.marginTop = '12px';
+  [['Market cap', r.market_cap_b != null ? '$' + r.market_cap_b + 'B' : '—'], ['Shares', r.shares_m != null ? r.shares_m.toLocaleString() + 'M' : '—'], ['P/E', r.pe ?? '—']].forEach(([l, v]) => { const c = el('div'); c.append(el('span', null, l), el('b', null, String(v))); facts.append(c); });
+  sec.append(facts);
+  sec.append(el('div', 'ds', 'Market cap = share price × shares. Profit is net income; margin is operating margin.'));
+  d.append(sec);
+}
+</script>
+</body>
+</html>

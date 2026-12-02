@@ -1,0 +1,182 @@
+{
+ "NKE": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "The global brand is still elite, but newer running brands have taken share and margins fell sharply. Management is in a turnaround, so the moat is intact but under pressure."
+ },
+ "DKS": {
+  "moat": 3,
+  "mgmt": 4,
+  "capital": 3,
+  "note": "Largest US sporting-goods retailer with strong vendor relationships, but retail moats are thin. A big recent acquisition pushed revenue up and squeezed cash flow."
+ },
+ "FWONK": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Owns the exclusive commercial rights to a global sport that can't be replicated. Profits are growing but returns on capital are still low after the acquisition price."
+ },
+ "BATRK": {
+  "moat": 3,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "MLB franchises are scarce assets that appreciate, but the business loses money on paper. The value is in the franchise and real estate, not in earnings."
+ },
+ "TKO": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "UFC and WWE dominate their niches and are signing richer media-rights deals. A controlling parent and related-party deals lower the management score."
+ },
+ "MSGS": {
+  "moat": 4,
+  "mgmt": 2,
+  "capital": 2,
+  "note": "The Knicks and Rangers are trophy assets, but family control means outside shareholders have little say, and team profits are thin."
+ },
+ "DIS": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "An unmatched library of characters and stories plus theme parks. Streaming losses have turned to profits, but leadership transition and past overspending weigh on the score."
+ },
+ "CHDN": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 3,
+  "note": "Owns the Kentucky Derby and hard-to-get gaming licenses. Operators are strong, but expansion is funded with heavy debt."
+ },
+ "AAPL": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 5,
+  "note": "The ecosystem creates high switching costs and pricing power. Huge buybacks have cut the share count steadily for years."
+ },
+ "GOOGL": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Search, YouTube and Android are deep moats, though AI is changing search. Very heavy AI spending is pulling free cash flow down for now."
+ },
+ "MSFT": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Deeply embedded in businesses through Office, Windows and Azure. AI data-center spending is very large, so returns are dipping from very high levels."
+ },
+ "AMZN": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 3,
+  "note": "Scale in retail logistics and AWS is hard to copy. It reinvests almost everything, so free cash flow per share is thin and lumpy."
+ },
+ "NFLX": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Global scale lets it spread content costs over more subscribers than rivals. It has turned into a steady cash generator that buys back stock."
+ },
+ "SPOT": {
+  "moat": 3,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "The leader in audio streaming with sticky users, but record labels control the content. It only recently became reliably profitable."
+ },
+ "GRMN": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Leads niche markets (fitness, marine, aviation) with loyal customers. It carries almost no debt and has steady margins, a very Buffett-like profile."
+ },
+ "KO": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "The classic Buffett holding: global brand, distribution everywhere and pricing power. Growth is slow but very dependable."
+ },
+ "AXP": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "A premium brand plus a closed network (it both issues cards and runs the network). Wealthy cardholders are loyal and spend more."
+ },
+ "COST": {
+  "moat": 5,
+  "mgmt": 5,
+  "capital": 5,
+  "note": "The membership model keeps customers loyal on thin margins. Very disciplined management and capital use."
+ },
+ "CRSP": {
+  "moat": 2,
+  "mgmt": 3,
+  "capital": 2,
+  "note": "A pioneer in gene editing, but it shares its only approved therapy with Vertex and burns cash. It's a bet on the science, not a proven business."
+ },
+ "VRTX": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Near-monopoly in cystic fibrosis drugs funds its research. The 2024 loss came from a one-time acquisition charge, not a weaker business."
+ },
+ "DKNG": {
+  "moat": 3,
+  "mgmt": 3,
+  "capital": 2,
+  "note": "A top-two US sportsbook with a strong brand, but promotions, state taxes and new prediction-market rivals eat into profits. Years of share issuance diluted owners."
+ },
+ "FLUT": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "FanDuel is the US market leader and Flutter runs big betting brands worldwide. Scale is a real edge, but heavy taxes and marketing keep profits thin so far."
+ },
+ "MGM": {
+  "moat": 3,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "Las Vegas casinos plus half of BetMGM. It leases most of its buildings, so long-term rent obligations act like heavy debt."
+ },
+ "ADBE": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Photoshop, Premiere and Acrobat are industry standards with high switching costs. AI tools are a real threat, which is why the stock has fallen even as profits grow."
+ },
+ "FIG": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "The default tool for product design teams, with strong network effects. It's a newly public company whose stock-based pay produced big accounting losses."
+ },
+ "TTWO": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 3,
+  "note": "Owns GTA and NBA 2K, some of the most valuable franchises in gaming. Losses come mostly from write-downs on its Zynga mobile purchase."
+ },
+ "RBLX": {
+  "moat": 4,
+  "mgmt": 3,
+  "capital": 2,
+  "note": "Strong network effects between players and creators, and it generates real cash. But heavy stock-based pay means it reports losses and dilutes owners, and child-safety scrutiny is a risk."
+ },
+ "NTDOY": {
+  "moat": 5,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Owns some of the most valuable characters in entertainment (Mario, Zelda, a stake in Pok\u00e9mon) and holds lots of cash with no net debt. Profits swing with each console cycle."
+ },
+ "GME": {
+  "moat": 2,
+  "mgmt": 3,
+  "capital": 3,
+  "note": "The legacy game-store business is shrinking, while collectibles and trading cards are a growing bright spot. Most of the value is a large cash pile raised by selling stock."
+ },
+ "EBAY": {
+  "moat": 4,
+  "mgmt": 4,
+  "capital": 4,
+  "note": "Its marketplace network is a natural home for collectibles and trading cards, an area it is investing in. Steady cash flow funds large buybacks."
+ }
+}
