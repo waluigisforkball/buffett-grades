@@ -1,0 +1,176 @@
+{
+ "watchlist": {
+  "NKE": {
+   "name": "Nike",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "DKS": {
+   "name": "Dick's Sporting Goods",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "FWONK": {
+   "name": "Formula One Group",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "BATRK": {
+   "name": "Atlanta Braves Holdings",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "TKO": {
+   "name": "TKO Group (UFC/WWE)",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "MSGS": {
+   "name": "Madison Square Garden Sports",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "DIS": {
+   "name": "Disney",
+   "group": "Sports",
+   "circle": "in"
+  },
+  "CHDN": {
+   "name": "Churchill Downs",
+   "group": "Betting",
+   "circle": "in",
+   "core": "Betting"
+  },
+  "AAPL": {
+   "name": "Apple",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "GOOGL": {
+   "name": "Alphabet",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "MSFT": {
+   "name": "Microsoft",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "AMZN": {
+   "name": "Amazon",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "NFLX": {
+   "name": "Netflix",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "SPOT": {
+   "name": "Spotify",
+   "group": "Consumer tech",
+   "circle": "in",
+   "currency": "EUR",
+   "fx_to_usd": 1.1
+  },
+  "GRMN": {
+   "name": "Garmin",
+   "group": "Consumer tech",
+   "circle": "in"
+  },
+  "KO": {
+   "name": "Coca-Cola",
+   "group": "Buffett benchmarks",
+   "circle": "out"
+  },
+  "AXP": {
+   "name": "American Express",
+   "group": "Buffett benchmarks",
+   "circle": "out",
+   "financial": true
+  },
+  "COST": {
+   "name": "Costco",
+   "group": "Buffett benchmarks",
+   "circle": "out"
+  },
+  "CRSP": {
+   "name": "CRISPR Therapeutics",
+   "group": "Biotech",
+   "circle": "out"
+  },
+  "VRTX": {
+   "name": "Vertex Pharmaceuticals",
+   "group": "Biotech",
+   "circle": "out"
+  },
+  "DKNG": {
+   "name": "DraftKings",
+   "group": "Betting",
+   "circle": "in",
+   "core": "Betting"
+  },
+  "FLUT": {
+   "name": "Flutter (FanDuel)",
+   "group": "Betting",
+   "circle": "in",
+   "core": "Betting"
+  },
+  "MGM": {
+   "name": "MGM Resorts (BetMGM)",
+   "group": "Betting",
+   "circle": "in",
+   "core": "Betting"
+  },
+  "ADBE": {
+   "name": "Adobe",
+   "group": "Creative tools",
+   "circle": "in"
+  },
+  "FIG": {
+   "name": "Figma",
+   "group": "Creative tools",
+   "circle": "in"
+  },
+  "TTWO": {
+   "name": "Take-Two Interactive",
+   "group": "Gaming & collectibles",
+   "circle": "in"
+  },
+  "RBLX": {
+   "name": "Roblox",
+   "group": "Gaming & collectibles",
+   "circle": "in"
+  },
+  "NTDOY": {
+   "name": "Nintendo (ADR)",
+   "group": "Gaming & collectibles",
+   "circle": "in",
+   "currency": "JPY",
+   "fx_to_usd": 0.0066,
+   "net_cash": true,
+   "url_path": "quote/otc/NTDOY"
+  },
+  "GME": {
+   "name": "GameStop",
+   "group": "Gaming & collectibles",
+   "circle": "in"
+  },
+  "EBAY": {
+   "name": "eBay",
+   "group": "Gaming & collectibles",
+   "circle": "in"
+  }
+ },
+ "candidate_pool": {
+  "LYV": "Sports",
+  "SONY": "Consumer tech",
+  "ROKU": "Consumer tech",
+  "LOGI": "Consumer tech",
+  "UBER": "Consumer tech",
+  "HAS": "Gaming & collectibles",
+  "NVDA": "Consumer tech",
+  "PENN": "Betting"
+ },
+ "notes": "Edit this file to add/remove companies. Groups: Betting, Sports, Consumer tech, Creative tools, Gaming & collectibles, Buffett benchmarks, Biotech. circle: in/out. Optional flags: core, financial, net_cash, currency + fx_to_usd, url_path (e.g. quote/otc/NTDOY)."
+}
